@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dekanti – katalog parfema</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f5f7;
+            color: #111;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 16px 60px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .section-subtitle {
+            margin: 0 0 16px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* INFO BLOKOVI GORE */
+        .top-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .info-card {
+            border-radius: 14px;
+            padding: 14px 16px;
+            background: #ffffff;
+            border: 1px solid #eee2b5;
+        }
+
+        .info-card--highlight {
+            background: #ffe28a;
+            border-color: #e0b94f;
+        }
+
+        .info-card--originals {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .info-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .info-card ul {
+            margin: 4px 0 0 16px;
+            padding: 0;
+            font-size: 13px;
+        }
+
+        .info-card li { margin-bottom: 2px; }
+
+        .contact-line {
+            margin: 10px 0 24px;
+            font-size: 13px;
+            color: #555;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-line a {
+            color: #111;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-line a:hover { text-decoration: underline; }
+
+        /* SEARCH + BROJ PARFEMA */
+        .search-bar-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding-top: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 28px;
+            background: #f5f5f7;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .search-top-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .search-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #777;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 360px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            outline: none;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+            transition: border 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-input:focus {
+            border-color: #000;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+        }
+
+        .reset-button {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            background: #ffffff;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+        }
+
+        .reset-button:hover {
+            background: #f2f2f2;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+        }
+
+        .collection-count {
+            font-size: 12px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .perfume-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .perfume-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 640px) {
+            .perfume-grid { grid-template-columns: 1fr; }
+        }
+
+        .perfume-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .perfume-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.08);
+        }
+
+        .perfume-image-wrap {
+            background: #ffffff;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+        }
+
+        .perfume-image-wrap img {
+            max-width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .perfume-content {
+            padding: 20px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .perfume-brand {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #777;
+            font-weight: 600;
+        }
+
+        .perfume-name {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .perfume-creator {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .creator-has-bio {
+            cursor: help;
+            text-decoration: underline dotted #bbb;
+            text-underline-offset: 3px;
+        }
+
+        .perfume-rating {
+            font-size: 12px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .perfume-rating-star {
+            font-size: 13px;
+            color: #ffb400;
+        }
+
+        .perfume-rating-source {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .perfume-rating-source a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .perfume-rating-source a:hover { text-decoration: underline; }
+
+        .price-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .price-option {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .price-button {
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #000000;
+            color: #ffffff;
+            white-space: nowrap;
+            transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .price-button:hover {
+            background: #222222;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .price-size {
+            font-size: 11px;
+            color: #999999;
+        }
+
+        .dose-note {
+            margin-top: 16px;
+            font-size: 11px;
+            color: #999;
+        }
+
+        .hidden { display: none !important; }
+
+        /* SPOL BADGE */
+        .perfume-gender-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            background: #f1f1f1;
+            color: #555;
+            z-index: 5;
+        }
+
+        .gender-male {
+            background: #e3f0ff;
+            color: #234e9b;
+        }
+
+        .gender-female {
+            background: #ffe3f0;
+            color: #a3326b;
+        }
+
+        .gender-unisex {
+            background: #e8ffe8;
+            color: #2f7233;
+        }
+
+        /* TOOLTIP ZA KREATORA */
+        .creator-tooltip {
+            position: fixed;
+            z-index: 9999;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #e4e4e4;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+            padding: 10px 12px;
+            max-width: 320px;
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .creator-tooltip-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #f2f2f2;
+        }
+
+        .creator-tooltip-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .creator-tooltip-text {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* KOŠARICA */
+        .cart-section {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cart-subtitle {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 16px;
+        }
+
+        .cart-empty {
+            font-size: 13px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .cart-inner {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 16px 18px 18px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.05);
+            margin-top: 8px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 6px 4px;
+            text-align: left;
+        }
+
+        .cart-table th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #777;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-table td {
+            border-bottom: 1px solid #f2f2f2;
+            vertical-align: middle;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+        }
+
+        .cart-qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cart-qty-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .cart-qty-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .cart-remove-btn {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+            color: #bbb;
+        }
+
+        .cart-remove-btn:hover {
+            color: #ff4d4d;
+        }
+
+        .cart-summary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .cart-summary-left,
+        .cart-summary-right {
+            flex: 1 1 260px;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .cart-summary-row.cart-total-row {
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .cart-summary-label {
+            color: #555;
+        }
+
+        .cart-summary-value {
+            font-weight: 600;
+        }
+
+        .cart-delivery-options {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .cart-delivery-options label {
+            display: block;
+            margin-bottom: 3px;
+            cursor: pointer;
+        }
+
+        .cart-delivery-options input {
+            margin-right: 6px;
+        }
+
+        .cart-email {
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .cart-email textarea {
+            width: 100%;
+            min-height: 140px;
+            font-family: inherit;
+            font-size: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            resize: vertical;
+            margin: 6px 0 8px;
+            background: #fafafa;
+        }
+
+        .cart-email-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .cart-email button,
+        .cart-email a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            border: 1px solid #ddd;
+            background: #ffffff;
+            color: #333;
+        }
+
+        .btn-outline:hover {
+            background: #f4f4f4;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #222;
+        }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            margin-top: 32px;
+            margin-bottom: 24px;
+            padding: 16px 18px 20px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+            border: 1px dashed #ddd;
+            font-size: 13px;
+        }
+
+        .admin-title {
+            font-size: 16px;
+            margin: 0 0 4px;
+            font-weight: 600;
+        }
+
+        .admin-subtitle {
+            margin: 0 0 12px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 16px;
+            margin-bottom: 10px;
+        }
+
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .admin-field label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #777;
+        }
+
+        .admin-field input,
+        .admin-field select {
+            font-size: 12px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .admin-note {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <h1 class="section-title">Dekanti – privatna kolekcija</h1>
+        <p class="section-subtitle">
+            Odaberi željenu količinu i pošalji upit za dekant.
+        </p>
+
+        <!-- INFO BLOKOVI -->
+        <div class="top-info-grid">
+            <div class="info-card info-card--highlight">
+                <div class="info-card-title">Popusti</div>
+                <p>Popusti se obračunavaju na ukupan iznos narudžbe:</p>
+                <ul>
+                    <li>za narudžbe od 30 € i više – 10%</li>
+                    <li>za narudžbe od 50 € i više – 15%</li>
+                    <li>za narudžbe od 100 € i više – 20%</li>
+                    <li>za narudžbe od 300 € i više – 30%</li>
+                </ul>
+            </div>
+
+            <div class="info-card info-card--originals">
+                <div class="info-card-title">Originali iz kućne kolekcije</div>
+                <p>Svi parfemi su originali iz privatne kućne kolekcije – nema kopija, decantano isključivo iz originalnih bočica.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">Dostava</div>
+                <p>
+                    Osobna primopredaja: Rijeka i okolica.<br />
+                    Ostatak Hrvatske: Tisak (+4,00 €) ili BOXNOW (+2,00 €) nakon primljene uplate.
+                </p>
+            </div>
+        </div>
+
+        <div class="contact-line">
+            <span>e-mail: <a href="mailto:davor.dekanti@gmail.com">davor.dekanti@gmail.com</a></span>
+            <span>mob: <a href="tel:+385952336655">095/2-33-66-55</a></span>
+        </div>
+
+        <!-- SEARCH + BROJ PARFEMA -->
+        <div class="search-bar-wrap">
+            <div class="search-top-row">
+                <div class="search-label">Pretraživanje (brend, naziv, kreator)</div>
+                <button id="resetSearch" class="reset-button">Reset</button>
+            </div>
+            <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder='Počni tipkati npr. "francis", "dior", "aventus"...'
+            />
+            <div class="collection-count" id="collectionCount">
+                Ukupno u kolekciji: 0 parfema
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL ZA UNOS PARFEMA -->
+        <section class="admin-panel">
+            <h2 class="admin-title">Admin – dodaj novi parfem</h2>
+            <p class="admin-subtitle">Ovo vidiš ti – ostatak svijeta koristi samo katalog i košaricu. 😉</p>
+
+            <form id="perfumeForm" onsubmit="return false;">
+                <div class="admin-grid">
+                    <div class="admin-field">
+                        <label for="brandInput">Brend</label>
+                        <input id="brandInput" type="text" placeholder="npr. Acqua di Parma" />
+                    </div>
+                    <div class="admin-field">
+                        <label for="nameInput">Naziv parfema</label>
+                        <input id="nameInput" type="text" placeholder="npr. Colonia Essenza" />
+                    </div>
+                    <div class="admin-field">
+                        <label for="genderSelect">Spol</label>
+                        <select id="genderSelect">
+                            <option value="male">Muški</option>
+                            <option value="female">Ženski</option>
+                            <option value="unisex">Unisex</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="imgInput">URL slike bočice</label>
+                        <input id="imgInput" type="text" placeholder="https://..." />
+                    </div>
+                    <div class="admin-field">
+                        <label for="creatorsInput">Kreatori (ID-evi)</label>
+                        <input id="creatorsInput" type="text" placeholder="npr. morillas, demachy" />
+                    </div>
+                    <div class="admin-field">
+                        <label for="ratingInput">Ocjena</label>
+                        <input id="ratingInput" type="text" placeholder="npr. 4,25 / 5" />
+                    </div>
+                    <div class="admin-field">
+                        <label for="ratingUrlInput">Link (Fragrantica / Pun miris)</label>
+                        <input id="ratingUrlInput" type="text" placeholder="https://..." />
+                    </div>
+                    <div class="admin-field">
+                        <label for="price2Input">Cijena 2 ml</label>
+                        <input id="price2Input" type="text" placeholder="npr. 3,50" />
+                    </div>
+                    <div class="admin-field">
+                        <label for="price5Input">Cijena 5 ml</label>
+                        <input id="price5Input" type="text" placeholder="npr. 6,00" />
+                    </div>
+                    <div class="admin-field">
+                        <label for="price10Input">Cijena 10 ml</label>
+                        <input id="price10Input" type="text" placeholder="npr. 10,00" />
+                    </div>
+                </div>
+
+                <div class="admin-actions">
+                    <button type="button" class="btn-primary" id="addPerfumeBtn">Dodaj parfem u katalog</button>
+                    <button type="button" class="btn-outline" id="clearStorageBtn">Reset lokalne baze (localStorage)</button>
+                </div>
+            </form>
+
+            <p class="admin-note">
+                Kreatori se vežu preko ID-eva iz CREATORS mape (npr. <code>morillas</code>, <code>kurkdjian</code>, <code>wargnye</code>...).
+                Ako ostaviš prazno, prikazat će se "Kreator: -".
+            </p>
+        </section>
+
+        <!-- GRID PARFEMA (popunjava se iz JS baze) -->
+        <section class="perfume-grid" id="perfumeGrid"></section>
+
+        <p class="dose-note">
+            *Cijene su informativne; odnose se na dekante iz originalnih bočica (2 ml / 5 ml / 10 ml).
+        </p>
+
+        <!-- KOŠARICA -->
+        <section class="cart-section" id="cartSection">
+            <h2 class="cart-title">Košarica</h2>
+            <p class="cart-subtitle">Klikom na cijenu (2 ml / 5 ml / 10 ml) dodaješ dekant u košaricu.</p>
+
+            <p class="cart-empty" id="cartEmpty">Još nema odabranih dekanta.</p>
+
+            <div class="cart-inner hidden" id="cartInner">
+                <table class="cart-table" id="cartTable">
+                    <thead>
+                        <tr>
+                            <th>Parfem</th>
+                            <th>Brand</th>
+                            <th>Količina</th>
+                            <th>Količina (kom)</th>
+                            <th>Jedinična</th>
+                            <th>Ukupno</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartBody"></tbody>
+                </table>
+
+                <div class="cart-summary">
+                    <div class="cart-summary-left">
+                        <div class="cart-delivery-options">
+                            <strong>Način dostave:</strong><br />
+                            <label><input type="radio" name="shipping" value="0" checked /> Osobno preuzimanje (bez dostave)</label>
+                            <label><input type="radio" name="shipping" value="4" /> TISAK paket (+4,00 €)</label>
+                            <label><input type="radio" name="shipping" value="2" /> BOXNOW (+2,00 €)</label>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary-right">
+                        <div class="cart-summary-row">
+                            <span class="cart-summary-label">Međuzbroj:</span>
+                            <span class="cart-summary-value" id="cartSubtotal">0,00 €</span>
+                        </div>
+                        <div class="cart-summary-row" id="cartDiscountRow">
+                            <span class="cart-summary-label">Popust:</span>
+                            <span class="cart-summary-value" id="cartDiscount">0,00 €</span>
+                        </div>
+                        <div class="cart-summary-row">
+                            <span class="cart-summary-label">Dostava:</span>
+                            <span class="cart-summary-value" id="cartShipping">0,00 €</span>
+                        </div>
+                        <div class="cart-summary-row cart-total-row">
+                            <span class="cart-summary-label">Ukupno za platiti:</span>
+                            <span class="cart-summary-value" id="cartTotal">0,00 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-email">
+                    <p>Tekst narudžbe (možeš kopirati ili odmah poslati mail):</p>
+                    <textarea id="orderText" readonly></textarea>
+                    <div class="cart-email-actions">
+                        <button type="button" class="btn-outline" id="copyOrder">Kopiraj narudžbu</button>
+                        <a href="#" class="btn-primary" id="mailtoLink">Pošalji narudžbu e-mailom</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // BAZA KREATORA
+        const CREATORS = {
+            morillas: {
+                name: "Alberto Morillas",
+                img: "https://fimgs.net/images/nosevi/o.26.jpg",
+                bio: "Španjolski parfumer i legenda moderne industrije, autor brojnih globalnih bestselera od 1980-ih do danas."
+            },
+            goutal: {
+                name: "Annick Goutal",
+                img: "https://fimgs.net/images/nosevi/o.186.jpg",
+                bio: "Francuska pijanistica i parfumerka koja je osnovala istoimenu niche kuću poznatu po poetičnim, elegantnim mirisima."
+            },
+            monet: {
+                name: "Alexandra Monet",
+                img: "https://fimgs.net/images/nosevi/o.814.jpg",
+                bio: "Francuska parfumerka čiji su radovi prepoznatljivi po modernim, svježim i vibrantnim kompozicijama."
+            },
+            aneyo: {
+                name: "Ane Ayo",
+                img: "https://fimgs.net/images/nosevi/o.1475.jpg",
+                bio: "Španjolska parfumerka specijalizirana za suvremene niche formule, često s jasnim, čistim i luksuznim potpisom."
+            },
+            jovanovic: {
+                name: "Bruno Jovanovic",
+                img: "https://fimgs.net/images/nosevi/o.149.jpg",
+                bio: "Francuski parfumer srpskog podrijetla, poznat po komercijalnim hitovima i rafiniranim, modernim strukturama."
+            },
+            maurice: {
+                name: "Chris Maurice",
+                img: "https://fimgs.net/images/nosevi/o.1239.jpg",
+                bio: "Talijanski parfumer iz kuće Carbonnel, prepoznatljiv po intenzivnim, bogatim i orijentalnim kompozicijama."
+            },
+            nagel: {
+                name: "Christine Nagel",
+                img: "https://fimgs.net/images/nosevi/o.72.jpg",
+                bio: "Švicarsko-talijanska parfumerka i glavni nos Hermèsa, poznata po čistim, elegantnim i profinjenim mirisima."
+            },
+            benaim: {
+                name: "Carlos Benaïm",
+                img: "https://fimgs.net/images/nosevi/o.24.jpg",
+                bio: "Marokanski parfumer iz IFF-a, autor mnogih modernih klasika i jedan od najnagrađivanijih nosova današnjice."
+            },
+            provenzano: {
+                name: "Christian Provenzano",
+                img: "https://fimgs.net/images/nosevi/o.71.jpg",
+                bio: "Britanski parfumer koji je izgradio reputaciju kroz karakteristične orijentalne i drvenaste kompozicije."
+            },
+            ecreed: {
+                name: "Erwin Creed",
+                img: "https://fimgs.net/images/nosevi/o.865.jpg",
+                bio: "Nasljednik kuće Creed i suvremeni autor njihovih mirisa, poznat po tradicionalnom, luksuznom stilu."
+            },
+            roudnitska: {
+                name: "Edmond Roudnitska",
+                img: "https://fimgs.net/images/nosevi/o.77.jpg",
+                bio: "Jedan od najvećih majstora 20. stoljeća, tvorac bezvremenskih Diorovih klasika i pionir minimalističkog pristupa."
+            },
+            kurkdjian: {
+                name: "Francis Kurkdjian",
+                img: "https://fimgs.net/images/nosevi/o.39.jpg",
+                bio: "Francusko-armenski parfumer, osnivač MFK-a i autor brojnih modernih ikona poznatih po čistoj luksuznoj estetici."
+            },
+            demachy: {
+                name: "François Demachy",
+                img: "https://fimgs.net/images/nosevi/o.173.jpg",
+                bio: "Dugogodišnji Diorov in-house parfumer, zaslužan za niz modernih klasika i prepoznatljiv Diorov potpis."
+            },
+            fremont: {
+                name: "Harry Fremont",
+                img: "https://fimgs.net/images/nosevi/o.70.jpg",
+                bio: "Američki parfumer zaslužan za brojne komercijalne uspješnice 1990-ih i 2000-ih, poznat po elegantnim strukturama."
+            },
+            ellena: {
+                name: "Jean-Claude Ellena",
+                img: "https://fimgs.net/images/nosevi/o.14.jpg",
+                bio: "Legendarni Hermèsov parfumer minimalizma, poznat po transparentnim, suptilnim i intelektualnim kompozicijama."
+            },
+            malone: {
+                name: "Jo Malone",
+                img: "https://fimgs.net/images/nosevi/o.224.jpg",
+                bio: "Britanska kreatorica poznata po jednostavnim, čistim i layering-friendly kolonjima pod istoimenim brendom."
+            },
+            varvatos: {
+                name: "John Varvatos",
+                img: "https://fimgs.net/images/nosevi/o.506.jpg",
+                bio: "Američki dizajner muške mode čiji su mirisi poznati po toplim, drvenim i urbano-elegantnim akordima."
+            },
+            epinette: {
+                name: "Jérôme Epinette",
+                img: "https://fimgs.net/images/nosevi/o.2649.jpg",
+                bio: "Francuski parfumer iz Roberteta, specijalist za moderne niche kompozicije i prirodne sirovine."
+            },
+            jpguerlain: {
+                name: "Jean-Paul Guerlain",
+                img: "",
+                bio: "Nasljednik jedne od najstarijih parfemskih kuća i autor brojnih ikoničnih Guerlainovih mirisa."
+            },
+            jguerlain: {
+                name: "Jacques Guerlain",
+                img: "",
+                bio: "Povijesni Guerlainov parfumer koji je stvorio neke od najvažnijih mirisa 20. stoljeća."
+            },
+            jpolge: {
+                name: "Jacques Polge",
+                img: "",
+                bio: "Glavni parfumer kuće Chanel od 1978. do 2015., poznat po sofisticiranim, klasično elegantnim kompozicijama."
+            },
+            almairac: {
+                name: "Michel Almairac",
+                img: "",
+                bio: "Francuski parfumer poznat po minimalističkim strukturama i nekoliko zapaženih komercijalnih mirisa."
+            },
+            ocresp: {
+                name: "Olivier Cresp",
+                img: "https://fimgs.net/images/nosevi/o.35.jpg",
+                bio: "Francuski parfumer i autor mnogih globalnih hitova, s prepoznatljivim toplo-gurmanskim potpisom."
+            },
+            opolge: {
+                name: "Olivier Polge",
+                img: "",
+                bio: "Glavni parfumer kuće Chanel i sin Jacquesa Polgea, poznat po modernoj interpretaciji Chanel estetike."
+            },
+            ocreed: {
+                name: "Olivier Creed",
+                img: "",
+                bio: "Predstavnik mlađe generacije kuće Creed, uključen u izradu i ažuriranje mirisa luksuznog brenda."
+            },
+            bourdon: {
+                name: "Pierre Bourdon",
+                img: "",
+                bio: "Francuski parfumer školovan kod Roudnitske, poznat po elegantnim i strukturiranim kompozicijama."
+            },
+            montale: {
+                name: "Pierre Montale",
+                img: "",
+                bio: "Osnivač brenda Montale, specijaliziran za orijentalne mirise s naglaskom na oud i intenzivne akorde."
+            },
+            terenzi: {
+                name: "Paolo Terenzi",
+                img: "",
+                bio: "Talijanski parfumer i kreator brenda Tiziana Terenzi, poznat po bogatim, dramatičnim niche kompozicijama."
+            },
+            bisch: {
+                name: "Quentin Bisch",
+                img: "",
+                bio: "Francuski parfumer s izrazito teatralnim i karakternim stilom, autor brojnih modernih niche hitova."
+            },
+            roja: {
+                name: "Roja Dove",
+                img: "",
+                bio: "Britanski parfumer i osnivač Roja Parfums, sinonim za luksuz, kompleksnost i ekstravagantne formule."
+            },
+            monegal: {
+                name: "Ramon Monegal",
+                img: "",
+                bio: "Španjolski niche parfumer i osnivač istoimenog brenda, poznat po bogatim i umjetničkim kreacijama."
+            },
+            scresp: {
+                name: "Sébastien Cresp",
+                img: "",
+                bio: "Francuski parfumer i sin Oliviera Crespa, poznat po modernim kompozicijama za niche i dizajnerske kuće."
+            },
+            wasser: {
+                name: "Thierry Wasser",
+                img: "",
+                bio: "Glavni parfumer Guerlaina, poznat po povezivanju tradicionalnog Guerlain DNK-a s modernim pristupom."
+            },
+            bernardchant: {
+                name: "Bernard Chant",
+                img: "https://fimgs.net/images/nosevi/o.54.jpg",
+                bio: "Bernard Chant je legendarni parfumer kuće IFF, autor klasičnih chypre i fougère mirisa poput Cabochard, Aromatics Elixir i Aramis."
+            },
+            muraour: {
+                name: "Alain Muraour",
+                img: "https://fimgs.net/himg/o.68615.png",
+                bio: "Alain Muraour je cijenjeni parfumer koji je radio za kuće poput Puiga i Ermenegilda Zegne, poznat po elegantnim klasičnim kompozicijama."
+            },
+            mateu: {
+                name: "Rosendo Mateu",
+                img: "https://fimgs.net/images/nosevi/o.97.jpg",
+                bio: "Rosendo Mateu (1945.–2022.) bio je španjolski majstor parfumer koji je više od 40 godina proveo u kući Puig te kasnije pokrenuo vlastiti niche brend."
+            },
+            wargnye: {
+                name: "Pierre Wargnye",
+                img: "https://fimgs.net/images/nosevi/o.25.jpg",
+                bio: "Pierre Wargnye bio je parfumer iz IFF-a i autor kultnog Drakkar Noira; poznat po snažnim fougère kompozicijama."
+            },
+            gavarry: {
+                name: "Max Gavarry",
+                img: "https://fimgs.net/images/nosevi/o.204.jpg",
+                bio: "Max Gavarry je francuski parfumer iz Givaudana, autor klasičnih chypre i fougère mirisa tradicionalno elegantnog stila."
+            },
+            latty: {
+                name: "Jean-François Latty",
+                img: "https://fimgs.net/images/nosevi/o.250.jpg",
+                bio: "Jean-François Latty je autor klasika poput Givenchy III i YSL Jazz, poznat po čistim, uravnoteženim kompozicijama."
+            },
+            carles: {
+                name: "Marcel Carles",
+                img: "https://fimgs.net/himg/o.68615.png",
+                bio: "Marcel Carles bio je parfumer kuće Roure i koautor Dior Eau Sauvagea, poznat po svježim i precizno balansiranim citrusnim strukturama."
+            }
+        };
+
+        // UTIL
+        function parsePrice(text) {
+            return parseFloat(String(text).replace("€", "").replace(",", ".").trim()) || 0;
+        }
+
+        function formatPrice(value) {
+            return value.toFixed(2).replace(".", ",") + " €";
+        }
+
+        function parseNumberInput(value) {
+            if (!value) return 0;
+            return parseFloat(String(value).replace(",", ".").trim()) || 0;
+        }
+
+        function slugify(str) {
+            return String(str)
+                .toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+        }
+
+        // DEFAULT BAZA PARFEMA – tvojih 8 komada
+        const DEFAULT_PERFUMES = [
+            {
+                id: "acqua-colonia-club",
+                brand: "Acqua di Parma",
+                name: "Colonia Club",
+                gender: "male",
+                img: "https://www.lijepa.hr/data/cache/thumb_min500_max1000-min500_max1000-12/products/98443/1683030715/acqua-di-parma-colonia-club-kolonjska-voda-100-ml-203808.jpg",
+                creators: [],
+                rating: "4,04 / 5",
+                ratingUrl: "https://www.fragrantica.com/perfume/Acqua-di-Parma/Colonia-Club-25800.html",
+                prices: {
+                    "2ml": 5.80,
+                    "5ml": 9.60,
+                    "10ml": 16.00
+                }
+            },
+            {
+                id: "acqua-colonia-intensa",
+                brand: "Acqua di Parma",
+                name: "Colonia Intensa",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.1684.2x.avif?t=1761645792",
+                creators: ["morillas", "demachy"],
+                rating: "4,23 / 5",
+                ratingUrl: "https://www.punmiris.com/parfem/Acqua-di-Parma/Colonia-Intensa-1684.html",
+                prices: {
+                    "2ml": 5.10,
+                    "5ml": 8.40,
+                    "10ml": 14.00
+                }
+            },
+            {
+                id: "adolfo-bergamota-ambar",
+                brand: "Adolfo Dominguez",
+                name: "Bergamota Ámbar",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.82543.2x.avif",
+                creators: [],
+                rating: "4,25 / 5",
+                ratingUrl: "https://www.fragrantica.com/perfume/Adolfo-Dominguez/Bergamota-Ambar-82543.html",
+                prices: {
+                    "2ml": 2.90,
+                    "5ml": 4.80,
+                    "10ml": 8.00
+                }
+            },
+            {
+                id: "adolfo-agua-fresca-lima-tonka",
+                brand: "Adolfo Dominguez",
+                name: "Agua Fresca Lima Tonka",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.81960.2x.avif",
+                creators: ["monegal"],
+                rating: "4,15 / 5",
+                ratingUrl: "https://www.fragrantica.com/perfume/Adolfo-Dominguez/Agua-Fresca-Lima-Tonka-81960.html",
+                prices: {
+                    "2ml": 2.90,
+                    "5ml": 4.80,
+                    "10ml": 8.00
+                }
+            },
+            {
+                id: "aramis-aramis",
+                brand: "Aramis",
+                name: "Aramis",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.113.2x.avif",
+                creators: ["bernardchant"],
+                rating: "3,99 / 5",
+                ratingUrl: "https://www.fragrantica.com/perfume/Aramis/Aramis-113.html",
+                prices: {
+                    "2ml": 2.90,
+                    "5ml": 4.80,
+                    "10ml": 8.00
+                }
+            },
+            {
+                id: "banderas-diavolo",
+                brand: "Antonio Banderas",
+                name: "Diavolo",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.112.2x.avif",
+                creators: ["muraour", "mateu"],
+                rating: "3,55 / 5",
+                ratingUrl: "https://www.punmiris.com/parfem/Antonio-Banderas/Diavolo-112.html",
+                prices: {
+                    "2ml": 2.20,
+                    "5ml": 3.60,
+                    "10ml": 6.00
+                }
+            },
+            {
+                id: "banderas-spirit-men",
+                brand: "Antonio Banderas",
+                name: "Spirit for Men",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.1089.2x.avif",
+                creators: ["wargnye", "mateu"],
+                rating: "3,93 / 5",
+                ratingUrl: "https://www.punmiris.com/parfem/Antonio-Banderas/Spirit-for-Men-1089.html",
+                prices: {
+                    "2ml": 1.50,
+                    "5ml": 2.40,
+                    "10ml": 4.00
+                }
+            },
+            {
+                id: "banderas-seduction-black",
+                brand: "Antonio Banderas",
+                name: "Seduction in Black",
+                gender: "male",
+                img: "https://fimgs.net/mdimg/perfume-thumbs/375x500.6746.2x.avif",
+                creators: ["ocresp"],
+                rating: "3,96 / 5",
+                ratingUrl: "https://www.punmiris.com/parfem/Antonio-Banderas/Seduction-in-Black-6746.html",
+                prices: {
+                    "2ml": 1.50,
+                    "5ml": 2.40,
+                    "10ml": 4.00
+                }
+            }
+        ];
+
+        const PERFUMES_STORAGE_KEY = "dekantiPerfumes";
+        let PERFUMES = [];
+
+        function loadPerfumes() {
+            try {
+                const raw = localStorage.getItem(PERFUMES_STORAGE_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) return arr;
+                }
+            } catch (e) {}
+            return DEFAULT_PERFUMES.slice();
+        }
+
+        function savePerfumes() {
+            try {
+                localStorage.setItem(PERFUMES_STORAGE_KEY, JSON.stringify(PERFUMES));
+            } catch (e) {}
+        }
+
+        const perfumeGridEl = document.getElementById("perfumeGrid");
+        const collectionCountEl = document.getElementById("collectionCount");
+
+        function renderPerfumeGrid() {
+            perfumeGridEl.innerHTML = "";
+            PERFUMES.forEach((p) => {
+                const gender = p.gender || "male";
+                let genderClass = "gender-male";
+                let genderSymbol = "♂";
+                if (gender === "female") {
+                    genderClass = "gender-female";
+                    genderSymbol = "♀";
+                } else if (gender === "unisex") {
+                    genderClass = "gender-unisex";
+                    genderSymbol = "⚤";
+                }
+
+                let creatorsHtml = `<div class="perfume-creator">Kreator: -</div>`;
+                if (p.creators && p.creators.length > 0) {
+                    const spans = p.creators.map((id) => {
+                        const c = CREATORS[id];
+                        const name = c ? c.name : id;
+                        return `<span class="creator-has-bio" data-creator-id="${id}">${name}</span>`;
+                    });
+
+                    let label = p.creators.length > 1 ? "Kreatori:" : "Kreator:";
+                    let spanHtml = "";
+
+                    if (spans.length === 1) {
+                        spanHtml = spans[0];
+                    } else if (spans.length === 2) {
+                        spanHtml = `${spans[0]} & ${spans[1]}`;
+                    } else {
+                        spanHtml = spans.join(", ");
+                    }
+
+                    creatorsHtml = `<div class="perfume-creator">${label} ${spanHtml}</div>`;
+                }
+
+                let ratingHtml = "";
+                if (p.rating) {
+                    ratingHtml = `
+                        <div class="perfume-rating">
+                            <span class="perfume-rating-star">★</span>
+                            <span>${p.rating}</span>
+                            ${
+                                p.ratingUrl
+                                    ? `<span class="perfume-rating-source">(<a href="${p.ratingUrl}" target="_blank" rel="noopener noreferrer">Fragrantica</a>)</span>`
+                                    : ""
+                            }
+                        </div>
+                    `;
+                }
+
+                const sizeOrder = ["2ml", "5ml", "10ml"];
+                let priceButtonsHtml = "";
+                if (p.prices) {
+                    priceButtonsHtml = sizeOrder
+                        .filter((k) => p.prices[k])
+                        .map((k) => {
+                            const price = p.prices[k];
+                            const sizeLabel = k.replace("ml", " ml");
+                            return `
+                                <div class="price-option">
+                                    <button class="price-button">${formatPrice(price)}</button>
+                                    <div class="price-size">(${sizeLabel})</div>
+                                </div>
+                            `;
+                        })
+                        .join("");
+                }
+
+                const article = document.createElement("article");
+                article.className = "perfume-card";
+                article.innerHTML = `
+                    <span class="perfume-gender-badge ${genderClass}">${genderSymbol}</span>
+                    <div class="perfume-image-wrap">
+                        <img src="${p.img || ""}" alt="${p.name}" />
+                    </div>
+                    <div class="perfume-content">
+                        <div class="perfume-brand">${p.brand}</div>
+                        <div class="perfume-name">${p.name}</div>
+                        ${creatorsHtml}
+                        ${ratingHtml}
+                        <div class="price-buttons">
+                            ${priceButtonsHtml}
+                        </div>
+                    </div>
+                `;
+                perfumeGridEl.appendChild(article);
+            });
+
+            if (collectionCountEl) {
+                collectionCountEl.textContent = `Ukupno u kolekciji: ${PERFUMES.length} parfema`;
+            }
+
+            initCreatorTooltips();
+        }
+
+        // SEARCH + BROJ PARFEMA
+        const searchInput = document.getElementById("searchInput");
+        const resetBtn = document.getElementById("resetSearch");
+
+        function applySearch(query) {
+            const q = query.toLowerCase().trim();
+            const cards = document.querySelectorAll(".perfume-card");
+
+            cards.forEach((card) => {
+                const brand = card.querySelector(".perfume-brand").textContent.toLowerCase();
+                const name = card.querySelector(".perfume-name").textContent.toLowerCase();
+                const creatorEl = card.querySelector(".perfume-creator");
+                const creatorText = creatorEl ? creatorEl.textContent.toLowerCase() : "";
+
+                if (brand.includes(q) || name.includes(q) || creatorText.includes(q)) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+                applySearch(this.value);
+            });
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener("click", function () {
+                searchInput.value = "";
+                applySearch("");
+            });
+        }
+
+        // KOŠARICA
+        const cart = [];
+        const cartEmptyEl = document.getElementById("cartEmpty");
+        const cartInnerEl = document.getElementById("cartInner");
+        const cartBody = document.getElementById("cartBody");
+        const cartSubtotalEl = document.getElementById("cartSubtotal");
+        const cartDiscountEl = document.getElementById("cartDiscount");
+        const cartDiscountRow = document.getElementById("cartDiscountRow");
+        const cartShippingEl = document.getElementById("cartShipping");
+        const cartTotalEl = document.getElementById("cartTotal");
+        const orderTextEl = document.getElementById("orderText");
+        const mailtoLink = document.getElementById("mailtoLink");
+        const copyOrderBtn = document.getElementById("copyOrder");
+        const shippingRadios = document.querySelectorAll("input[name='shipping']");
+
+        function getShippingCost() {
+            let value = 0;
+            shippingRadios.forEach((r) => {
+                if (r.checked) value = parseFloat(r.value) || 0;
+            });
+            return value;
+        }
+
+        function getDiscountRate(subtotal) {
+            if (subtotal >= 300) return 0.30;
+            if (subtotal >= 100) return 0.20;
+            if (subtotal >= 50) return 0.15;
+            if (subtotal >= 30) return 0.10;
+            return 0;
+        }
+
+        function addToCart(brand, name, size, price) {
+            const key = `${brand}|||${name}|||${size}`;
+            const existing = cart.find((item) => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ key, brand, name, size, price, qty: 1 });
+            }
+            renderCart();
+        }
+
+        function updateQty(key, delta) {
+            const item = cart.find((i) => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                const idx = cart.indexOf(item);
+                if (idx > -1) cart.splice(idx, 1);
+            }
+            renderCart();
+        }
+
+        function removeItem(key) {
+            const idx = cart.findIndex((i) => i.key === key);
+            if (idx > -1) {
+                cart.splice(idx, 1);
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartEmptyEl.classList.remove("hidden");
+                cartInnerEl.classList.add("hidden");
+                cartBody.innerHTML = "";
+                cartSubtotalEl.textContent = "0,00 €";
+                cartDiscountEl.textContent = "0,00 €";
+                cartShippingEl.textContent = "0,00 €";
+                cartTotalEl.textContent = "0,00 €";
+                orderTextEl.value = "";
+                mailtoLink.href = "#";
+                return;
+            }
+
+            cartEmptyEl.classList.add("hidden");
+            cartInnerEl.classList.remove("hidden");
+
+            cartBody.innerHTML = "";
+            let subtotal = 0;
+
+            cart.forEach((item) => {
+                const lineTotal = item.price * item.qty;
+                subtotal += lineTotal;
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="cart-item-name">${item.name}</td>
+                    <td>${item.brand}</td>
+                    <td>${item.size}</td>
+                    <td>
+                        <div class="cart-qty-controls">
+                            <button class="cart-qty-btn" data-key="${item.key}" data-delta="-1">-</button>
+                            <span>${item.qty}</span>
+                            <button class="cart-qty-btn" data-key="${item.key}" data-delta="1">+</button>
+                        </div>
+                    </td>
+                    <td>${formatPrice(item.price)}</td>
+                    <td>${formatPrice(lineTotal)}</td>
+                    <td><button class="cart-remove-btn" data-key="${item.key}">×</button></td>
+                `;
+                cartBody.appendChild(tr);
+            });
+
+            const discountRate = getDiscountRate(subtotal);
+            const discountAmount = subtotal * discountRate;
+            const shippingCost = getShippingCost();
+            const total = subtotal - discountAmount + shippingCost;
+
+            cartSubtotalEl.textContent = formatPrice(subtotal);
+
+            if (discountRate > 0) {
+                cartDiscountRow.classList.remove("hidden");
+                cartDiscountEl.textContent = `- ${formatPrice(discountAmount)} (${Math.round(discountRate * 100)}%)`;
+            } else {
+                cartDiscountRow.classList.add("hidden");
+                cartDiscountEl.textContent = "0,00 €";
+            }
+
+            cartShippingEl.textContent = formatPrice(shippingCost);
+            cartTotalEl.textContent = formatPrice(total);
+
+            let lines = [];
+            lines.push("Poštovani,");
+            lines.push("");
+            lines.push("želim naručiti sljedeće dekante iz privatne kolekcije:");
+            lines.push("");
+
+            cart.forEach((item) => {
+                lines.push(
+                    `- ${item.qty}× ${item.name} (${item.brand}) – ${item.size} – ${formatPrice(item.price)} po kom`
+                );
+            });
+
+            lines.push("");
+            lines.push(`Međuzbroj: ${formatPrice(subtotal)}`);
+            if (discountRate > 0) {
+                lines.push(`Popust (${Math.round(discountRate * 100)}%): -${formatPrice(discountAmount)}`);
+            } else {
+                lines.push("Popust: 0,00 €");
+            }
+            lines.push(`Dostava: ${formatPrice(shippingCost)}`);
+            lines.push(`Ukupno za platiti: ${formatPrice(total)}`);
+            lines.push("");
+
+            let shippingText = "osobno preuzimanje";
+            const shippingVal = getShippingCost();
+            if (shippingVal === 4) shippingText = "TISAK paket";
+            if (shippingVal === 2) shippingText = "BOXNOW";
+
+            lines.push(`Odabrani način dostave: ${shippingText}.`);
+            lines.push("");
+            lines.push("Molim da mi potvrdite narudžbu i pošaljete podatke za plaćanje.");
+            lines.push("");
+            lines.push("Lijep pozdrav,");
+
+            const orderText = lines.join("\n");
+            orderTextEl.value = orderText;
+
+            const subject = encodeURIComponent("Narudžba dekanta – privatna kolekcija");
+            const body = encodeURIComponent(orderText);
+            mailtoLink.href = `mailto:davor.dekanti@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        document.addEventListener("click", function (e) {
+            if (e.target.classList.contains("price-button")) {
+                const card = e.target.closest(".perfume-card");
+                if (!card) return;
+                const brand = card.querySelector(".perfume-brand").textContent.trim();
+                const name = card.querySelector(".perfume-name").textContent.trim();
+                const sizeEl = e.target.parentElement.querySelector(".price-size");
+                const size = sizeEl ? sizeEl.textContent.trim() : "";
+                const price = parsePrice(e.target.textContent);
+                if (!price) return;
+                addToCart(brand, name, size, price);
+            }
+
+            if (e.target.classList.contains("cart-qty-btn")) {
+                const key = e.target.dataset.key;
+                const delta = parseInt(e.target.dataset.delta, 10) || 0;
+                updateQty(key, delta);
+            }
+
+            if (e.target.classList.contains("cart-remove-btn")) {
+                const key = e.target.dataset.key;
+                removeItem(key);
+            }
+        });
+
+        if (shippingRadios) {
+            shippingRadios.forEach((r) => {
+                r.addEventListener("change", renderCart);
+            });
+        }
+
+        if (copyOrderBtn) {
+            copyOrderBtn.addEventListener("click", function () {
+                orderTextEl.select();
+                try {
+                    document.execCommand("copy");
+                } catch (err) {
+                    // fallback: ručni CTRL+C
+                }
+            });
+        }
+
+        // TOOLTIP ZA KREATORA – koristi CREATORS mapu
+        let tooltip;
+        let tooltipImg, tooltipTitle, tooltipText;
+
+        function initTooltipElement() {
+            if (tooltip) return;
+            tooltip = document.createElement("div");
+            tooltip.className = "creator-tooltip hidden";
+            tooltip.innerHTML = `
+                <img class="creator-tooltip-img" />
+                <div>
+                    <div class="creator-tooltip-title"></div>
+                    <p class="creator-tooltip-text"></p>
+                </div>
+            `;
+            document.body.appendChild(tooltip);
+            tooltipImg = tooltip.querySelector(".creator-tooltip-img");
+            tooltipTitle = tooltip.querySelector(".creator-tooltip-title");
+            tooltipText = tooltip.querySelector(".creator-tooltip-text");
+        }
+
+        function showTooltip(e, el) {
+            const id = el.dataset.creatorId;
+            const creator = CREATORS[id];
+            if (!creator) return;
+
+            const title = creator.name || el.textContent.trim();
+            const img = creator.img || "";
+            const text = creator.bio || "";
+
+            tooltipTitle.textContent = title;
+            tooltipText.innerHTML = text;
+
+            if (img) {
+                tooltipImg.src = img;
+                tooltipImg.style.display = "block";
+            } else {
+                tooltipImg.style.display = "none";
+            }
+
+            tooltip.classList.remove("hidden");
+            positionTooltip(e);
+        }
+
+        function hideTooltip() {
+            if (!tooltip) return;
+            tooltip.classList.add("hidden");
+        }
+
+        function positionTooltip(e) {
+            const offset = 14;
+            let x = e.clientX + offset;
+            let y = e.clientY + offset;
+
+            const rect = tooltip.getBoundingClientRect();
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            if (x + rect.width > vw - 8) {
+                x = vw - rect.width - 8;
+            }
+            if (y + rect.height > vh - 8) {
+                y = vh - rect.height - 8;
+            }
+
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y}px`;
+        }
+
+        function initCreatorTooltips() {
+            initTooltipElement();
+            const creatorElements = document.querySelectorAll(".creator-has-bio");
+            creatorElements.forEach((el) => {
+                if (!el.dataset.creatorId) return;
+                el.onmouseenter = (e) => showTooltip(e, el);
+                el.onmousemove = (e) => positionTooltip(e);
+                el.onmouseleave = hideTooltip;
+            });
+        }
+
+        // ADMIN – dodavanje parfema
+        const brandInput = document.getElementById("brandInput");
+        const nameInput = document.getElementById("nameInput");
+        const genderSelect = document.getElementById("genderSelect");
+        const imgInput = document.getElementById("imgInput");
+        const creatorsInput = document.getElementById("creatorsInput");
+        const ratingInput = document.getElementById("ratingInput");
+        const ratingUrlInput = document.getElementById("ratingUrlInput");
+        const price2Input = document.getElementById("price2Input");
+        const price5Input = document.getElementById("price5Input");
+        const price10Input = document.getElementById("price10Input");
+        const addPerfumeBtn = document.getElementById("addPerfumeBtn");
+        const clearStorageBtn = document.getElementById("clearStorageBtn");
+        const perfumeForm = document.getElementById("perfumeForm");
+
+        if (addPerfumeBtn) {
+            addPerfumeBtn.addEventListener("click", () => {
+                const brand = brandInput.value.trim();
+                const name = nameInput.value.trim();
+                if (!brand || !name) {
+                    alert("Unesi barem brend i naziv parfema.");
+                    return;
+                }
+
+                const gender = genderSelect.value || "male";
+                const img = imgInput.value.trim();
+                const rating = ratingInput.value.trim();
+                const ratingUrl = ratingUrlInput.value.trim();
+
+                const price2 = parseNumberInput(price2Input.value);
+                const price5 = parseNumberInput(price5Input.value);
+                const price10 = parseNumberInput(price10Input.value);
+
+                const prices = {};
+                if (price2 > 0) prices["2ml"] = price2;
+                if (price5 > 0) prices["5ml"] = price5;
+                if (price10 > 0) prices["10ml"] = price10;
+
+                const creatorIdsRaw = creatorsInput.value.trim();
+                const creators = creatorIdsRaw
+                    ? creatorIdsRaw.split(",").map((s) => s.trim()).filter(Boolean)
+                    : [];
+
+                const id = slugify(`${brand}-${name}-${Date.now()}`);
+
+                const newPerfume = {
+                    id,
+                    brand,
+                    name,
+                    gender,
+                    img,
+                    creators,
+                    rating,
+                    ratingUrl,
+                    prices
+                };
+
+                PERFUMES.push(newPerfume);
+                savePerfumes();
+                renderPerfumeGrid();
+                applySearch(searchInput.value);
+                perfumeForm.reset();
+            });
+        }
+
+        if (clearStorageBtn) {
+            clearStorageBtn.addEventListener("click", () => {
+                if (!confirm("Sigurno želiš obrisati lokalnu bazu parfema i vratiti se na početnu listu?")) return;
+                localStorage.removeItem(PERFUMES_STORAGE_KEY);
+                PERFUMES = DEFAULT_PERFUMES.slice();
+                renderPerfumeGrid();
+                applySearch("");
+                if (searchInput) searchInput.value = "";
+            });
+        }
+
+        // INIT
+        PERFUMES = loadPerfumes();
+        renderPerfumeGrid();
+    </script>
+</body>
+</html>
